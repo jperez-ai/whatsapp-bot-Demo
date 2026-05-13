@@ -1,9 +1,6 @@
 import express from "express";
-import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
-
-dotenv.config();
 
 const app = express();
 
@@ -11,7 +8,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 app.use(express.json());
-app.use(express.static("public"));
+
+app.use(express.static(path.join(__dirname, "public")));
 
 app.post("/chat", async (req, res) => {
 
@@ -38,41 +36,19 @@ app.post("/chat", async (req, res) => {
     ) {
 
       reply =
-        "Nuestros precios varían según el servicio requerido. ¿Qué servicio deseas consultar?";
+        "Nuestros precios varían según el servicio requerido.";
 
     } else if (
-      text.includes("horario") ||
-      text.includes("hora")
+      text.includes("horario")
     ) {
 
       reply =
-        "Nuestro horario de atención es de lunes a viernes de 8:00am a 6:00pm.";
-
-    } else if (
-      text.includes("servicio")
-    ) {
-
-      reply =
-        "Ofrecemos desarrollo web, automatización, chatbots con IA y soluciones digitales.";
-
-    } else if (
-      text.includes("contacto")
-    ) {
-
-      reply =
-        "Puedes comunicarte con nuestro equipo a través de WhatsApp o correo electrónico.";
-
-    } else if (
-      text.includes("gracias")
-    ) {
-
-      reply =
-        "Con mucho gusto 😊 Estamos para ayudarte.";
+        "Nuestro horario es de lunes a viernes de 8am a 6pm.";
 
     } else {
 
       reply =
-        "Entiendo tu consulta. Un asesor de GaliaTech te responderá pronto.";
+        "Gracias por comunicarte con GaliaTech. Un asesor te ayudará pronto.";
     }
 
     res.json({
@@ -93,6 +69,8 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
-app.listen(3000, () => {
-  console.log("Servidor corriendo en puerto 3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo en puerto ${PORT}`);
 });
